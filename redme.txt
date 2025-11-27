@@ -1,0 +1,57 @@
+# Egg Shop Website
+
+This is a simple business website created for a local egg shop.  
+The purpose of this website is to showcase products and allow customers to place orders through a contact form and WhatsApp.
+
+---
+
+## Features
+
+- Responsive home page design  
+- Product display section  
+- WhatsApp order button  
+- Contact form (connected with Formspree)  
+- Google Map location  
+- Mobile-friendly layout  
+- Fast loading and SEO-friendly setup  
+
+---
+
+## Technologies Used
+
+- HTML  
+- Tailwind CSS  
+- JavaScript  
+- WordPress (for live version)  
+- Formspree (for form submission)
+
+---
+
+## How to Use
+
+1. Download or clone the project files.
+2. Open `index.html` in your browser.
+3. For form submissions, make sure Formspree email is confirmed.
+4. Update contact details and WhatsApp number as needed.
+
+---
+
+## Hosting & Domain
+
+- Hosting: Hostinger (24 Months)
+- Domain: .com / .in (1 Year)
+- Free SSL Enabled
+
+---
+
+## Developer
+
+Developed by: **Shagul**  
+Role: WordPress Developer & Designer
+
+---
+
+## License
+
+This project is created for business use.  
+All rights reserved.

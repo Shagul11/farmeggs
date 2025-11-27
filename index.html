@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Eggs Farm & Sale</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Define the Custom Earthy/Natural Color Palette (Matched to Reference Image) */
+        :root {
+            --color-background-soft: #F7F4EC; /* Light, warm off-white (Close to reference) */
+            --color-accent-tan: #D8C29E;      /* Earthy Tan/Gold */
+            --color-text-dark: #2D2C2A;       /* Dark Brown / Near Black */
+            --color-text-light: #5B5A58;      /* Mid-tone Brown */
+        }
+
+        /* Specific Hero Accent Color from the image */
+        .bg-accent-hero {
+            background-color: #F0E0B8; 
+        }
+
+        /* Custom Styling for the Page Wrapper and Fonts */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background-soft);
+            color: var(--color-text-dark);
+            min-height: 100vh;
+        }
+
+        /* Styling for main headings to give a slightly serif/display feel */
+        .heading-font {
+            font-family: 'Lora', serif;
+            color: var(--color-text-dark);
+        }
+
+        /* Section heading style from the reference image */
+        .section-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        /* JavaScript controls visibility of pages */
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+
+        /* Styling for the navigation buttons */
+        .nav-button {
+            color: var(--color-text-dark);
+            padding: 0.5rem 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-button.active-nav, .nav-button:hover {
+            background-color: var(--color-accent-tan);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Tailwind Configuration Script -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Custom Palette
+                        'soft-cream': 'var(--color-background-soft)',
+                        'accent-tan': 'var(--color-accent-tan)',
+                        'text-dark': 'var(--color-text-dark)',
+                        'text-light': 'var(--color-text-light)',
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Header and Navigation (Persistent across both pages) -->
+    <header class="sticky top-0 z-50 bg-soft-cream/95 backdrop-blur-sm shadow-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+            
+            <!-- Logo/Brand -->
+            <h1 class="text-3xl font-bold heading-font text-text-dark mb-3 md:mb-0">
+                The Homestead Egg Co.
+            </h1>
+            
+            <!-- Navigation Links -->
+            <nav class="space-x-2 sm:space-x-4 flex">
+                <button class="nav-button active-nav" data-page="home">Home</button>
+                <button class="nav-button" data-page="contact">Contact & Order</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ========================================================= -->
+        <!-- 1. HOME PAGE CONTENT (Now incorporating About Us details) -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-content active">
+            
+            <!-- Hero Section (Top Bar Style from Reference) -->
+            <div class="bg-accent-hero text-text-dark p-6 md:p-12 rounded-xl mb-12 shadow-inner">
+                <p class="text-lg font-semibold tracking-wider mb-2">ALWAYS FRESH</p>
+                <h2 class="text-4xl md:text-6xl font-extrabold heading-font leading-tight">
+                    FRESH EGGS FOR A HEALTHIER TOMORROW
+                </h2>
+                <p class="mt-4 text-xl font-light">
+                    Sustainably raised, family-farm quality. Taste the difference.
+                </p>
+                <button class="mt-6 bg-accent-tan text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:opacity-90 transition duration-300 uppercase" onclick="showPage('contact')">
+                    Order Now
+                </button>
+            </div>
+
+            <!-- Quality & Sustainability (OUR CORE) -->
+            <div class="md:grid md:grid-cols-2 md:gap-12 items-center py-12 border-b border-accent-tan/50">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="section-title">Quality and Sustainability</h3>
+                    <h4 class="heading-font text-3xl font-bold mb-4">
+                        From Our Nest to Your Table.
+                    </h4>
+                    <p class="text-text-light leading-relaxed">
+                        Our chickens enjoy a natural, free-range life, resulting in eggs that are richer in flavor and nutrients. We prioritize ethical farming and sustainable practices, ensuring our land and animals are healthy, happy, and productive.
+                    </p>
+                    <ul class="list-disc list-inside mt-4 text-text-light space-y-1">
+                        <li>Pasture-Raised & Free-Range</li>
+                        <li>Non-GMO & Organic Feed</li>
+                        <li>Ethical Treatment Certified</li>
+                    </ul>
+                </div>
+                <!-- Image Placeholder: Eggs in a basket/carton (Source: Unsplash) -->
+                <div class="aspect-video sm:aspect-square bg-gray-100 rounded-xl overflow-hidden shadow-xl">
+                    <img src="asset\Screenshot 2025-11-26 151456.png" alt="Basket of fresh brown and white eggs" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Our Egg Selection -->
+            <div class="py-12 border-b border-accent-tan/50 text-center">
+                <h3 class="section-title">Our Egg Selection</h3>
+                <h4 class="heading-font text-3xl font-bold mb-8">
+                    Choose Your Perfect Egg
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Type 1: Heritage Brown -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-tan transition hover:shadow-2xl">
+                        <!-- Image: Brown Eggs (Source: Unsplash) -->
+                        <img src="asset\Screenshot 2025-11-26 152526.png" alt="Brown Eggs" class="mx-auto h-32 w-full object-cover rounded-md mb-4 shadow">
+                        <h5 class="heading-font text-2xl font-bold mb-2">Heritage Brown</h5>
+                        <p class="text-text-light text-sm">
+                            The classic farm egg with a hearty, robust flavor and deep orange yolk. Perfect for all your baking and cooking needs.
+                        </p>
+                    </div>
+
+                    <!-- Type 2: Free-Range White -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-tan transition hover:shadow-2xl">
+                        <!-- Image: White Eggs (Source: Unsplash) -->
+                        <img src="asset\Screenshot 2025-11-26 152514.png" alt="White Eggs" class="mx-auto h-32 w-full object-cover rounded-md mb-4 shadow">
+                        <h5 class="heading-font text-2xl font-bold mb-2">Free-Range White</h5>
+                        <p class="text-text-light text-sm">
+                            Known for their lighter shell and delicate, creamy texture. An excellent choice for omelets and sunny-side-ups.
+                        </p>
+                    </div>
+
+                    <!-- Type 3: Omega-3 Enriched -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-accent-tan transition hover:shadow-2xl">
+                        <!-- Image: Chicken Flock (Source: Unsplash) -->
+                        <img src="asset\Screenshot 2025-11-26 153405.png" alt="Omega Eggs" class="mx-auto h-32 w-full object-cover rounded-md mb-4 shadow">
+                        <h5 class="heading-font text-2xl font-bold mb-2">Pasture-Raised</h5>
+                        <p class="text-text-light text-sm">
+                            Our special blend feed boosts Omega-3s for an extra healthy start to your day without compromising taste.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ABOUT US SECTION (Combined Sustainable Production & Farmers content) -->
+            <div class="py-12 border-b border-accent-tan/50">
+                 <h2 class="heading-font text-4xl md:text-5xl font-bold text-center mb-12 pb-4">
+                    Our Heritage and Commitment
+                </h2>
+
+                <div class="md:grid md:grid-cols-2 md:gap-12 items-center">
+                    <!-- Text: Sustainable Production -->
+                    <div class="mb-8 md:mb-0">
+                        <h3 class="section-title">Sustainable Production</h3>
+                        <h4 class="heading-font text-3xl font-bold mb-4">
+                            Commitment to the Planet
+                        </h4>
+                        <p class="text-text-light leading-relaxed">
+                            For three generations, our family has dedicated itself to responsible agriculture. We employ regenerative farming techniques to improve soil health and sequester carbon. From using solar power on our coops to composting all waste, we strive for a net-positive environmental impact.
+                        </p>
+                    </div>
+                    <!-- Image: Farm/Greenery (Source: Unsplash) -->
+                    <div class="aspect-video sm:aspect-square bg-gray-100 rounded-xl overflow-hidden shadow-xl">
+                        <img src="asset\Screenshot 2025-11-26 155406.png" alt="Sustainable Farm" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Meet Our Farmers -->
+                <div class="md:grid md:grid-cols-2 md:gap-12 items-center mt-12 flex-row-reverse">
+                    <!-- Image Placeholder: Packaging (Source: Unsplash) -->
+                    <div class="aspect-video sm:aspect-square bg-gray-100 rounded-xl overflow-hidden shadow-xl mb-8 md:mb-0 order-2">
+                        <img src="asset\Screenshot 2025-11-26 155417.png" alt="Egg packaging" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Text: Farmers -->
+                    <div class="order-1">
+                        <h3 class="section-title">Meet Our Farmers</h3>
+                        <h4 class="heading-font text-3xl font-bold mb-4">
+                            The Hands Behind the Harvest
+                        </h4>
+                        <p class="text-text-light leading-relaxed mb-4">
+                            Meet the family farmers who are the heart of The Homestead Egg Co. Every day, they ensure ethical and sustainable production, guaranteeing that only the finest, freshest eggs make it into our signature packaging.
+                        </p>
+                        <button class="text-accent-tan font-semibold hover:text-text-dark transition" onclick="showPage('contact')">
+                            Inquire about Wholesale &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. CONTACT US & ORDER CONTENT -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-content">
+            
+            <h2 class="heading-font text-5xl md:text-6xl font-bold text-center mb-12 border-b-2 border-accent-tan pb-4">
+                Get In Touch & Place Your Order
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Info Column -->
+                <div class="space-y-8 p-6 bg-white rounded-xl shadow-xl">
+                    <h3 class="section-title text-text-dark">General Contact</h3>
+                    <div class="space-y-4 text-text-light">
+                        <p><strong>Farm Address:</strong><br>123 Farm Road, Anytown, State 12345</p>
+                        <p><strong>Phone:</strong><br>+1 (555) 123-4567</p>
+                        <p><strong>Email:</strong><br><a href="mailto:info@homesteadeggco.com" class="text-accent-tan hover:text-text-dark transition">info@homesteadeggco.com</a></p>
+                        <p><strong>Operating Hours:</strong><br>Mon - Fri: 8:00 AM - 4:00 PM</p>
+                    </div>
+
+                    <h3 class="section-title text-text-dark pt-4 border-t border-gray-100">Local Pickup</h3>
+                    <p class="text-text-light">
+                        Local customers can pick up fresh orders directly from our farm stand every Saturday from 9 AM to 12 PM. Pre-order recommended!
+                    </p>
+
+                    <!-- Map Embed -->
+                    <div class="w-full h-80 rounded-lg overflow-hidden shadow-inner mt-6 border border-accent-tan">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d153308.20579802095!2d-78.63866297371813!3d35.79510160759883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89ac5f8841c1071d%3A0x6b772c5750868f0!2sRaleigh%2C%20NC!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Order / Contact Form Column -->
+                <div class="p-8 bg-accent-tan/20 rounded-xl shadow-xl">
+                    <h3 class="section-title text-text-dark">Place an Order</h3>
+                    <p class="text-text-light mb-6">
+                        Use the form below to inquire about wholesale orders or place a standard order for pickup/delivery.
+                    </p>
+                    <form 
+  action="https://formspree.io/f/mvgjzjzn"
+  method="POST"
+  class="space-y-4"
+>
+    <div>
+        <label for="c_name" class="block text-sm font-medium text-text-dark">Name</label>
+        <input 
+            type="text" 
+            id="c_name" 
+            name="name"
+            required
+            class="mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-accent-tan focus:border-accent-tan">
+    </div>
+
+    <div>
+        <label for="c_email" class="block text-sm font-medium text-text-dark">Email</label>
+        <input 
+            type="email" 
+            id="c_email" 
+            name="email"
+            required
+            class="mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-accent-tan focus:border-accent-tan">
+    </div>
+
+    <div>
+        <label for="c_order" class="block text-sm font-medium text-text-dark">Order Type</label>
+        <select 
+            id="c_order" 
+            name="order_type"
+            class="mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-accent-tan focus:border-accent-tan">
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Standard Dozen Pickup">Standard Dozen Pickup</option>
+            <option value="Wholesale/Bulk Order">Wholesale / Bulk Order</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="c_message" class="block text-sm font-medium text-text-dark">Message / Order Details</label>
+        <textarea 
+            id="c_message" 
+            name="message"
+            rows="4"
+            required
+            class="mt-1 block w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-accent-tan focus:border-accent-tan"></textarea>
+    </div>
+
+    <button 
+        type="submit" 
+        class="w-full bg-accent-tan text-white font-bold py-3 px-4 rounded-lg shadow-md hover:opacity-90 transition duration-300 uppercase">
+        Send Inquiry
+    </button>
+</form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Persistent) -->
+    <footer class="mt-12 py-8 bg-text-dark text-white text-center">
+        <p class="text-2xl heading-font text-accent-tan mb-2">The Homestead Egg Co.</p>
+        <p class="text-sm">Quality & Sustainability | Est. 1995</p>
+        <div class="mt-4 text-xs text-gray-400 space-x-4">
+            <a href="#" class="hover:text-accent-tan transition">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="hover:text-accent-tan transition">Terms of Sale</a>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript for Page Switching -->
+    <script>
+        const navButtons = document.querySelectorAll('.nav-button');
+        const pages = document.querySelectorAll('.page-content');
+
+        // Function to handle page switching
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the requested page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update active navigation button style
+            navButtons.forEach(button => {
+                button.classList.remove('active-nav');
+                if (button.getAttribute('data-page') === pageId) {
+                    button.classList.add('active-nav');
+                }
+            });
+            
+            // Scroll to top when page changes (good UX)
+            window.scrollTo(0, 0);
+        }
+
+        // Add event listeners to navigation buttons
+        navButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const pageId = e.target.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // Initialize to show the home page on load
+        showPage('home');
+    </script>
+</body>
+</html>
